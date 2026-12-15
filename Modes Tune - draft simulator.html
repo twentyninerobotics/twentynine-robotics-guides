@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Test an opening draft · Mini Hunter</title>
+<link rel="stylesheet" href="/twentynine-robotics-guides/arena-preview/simulator.css">
+<link rel="stylesheet" href="/twentynine-robotics-guides/_preview/palette.css">
+<link rel="stylesheet" href="/twentynine-robotics-guides/arena-preview/guide-palette.css">
+<script src="/twentynine-robotics-guides/_preview/guide-theme.js" defer></script>
+<script src="/twentynine-robotics-guides/arena-preview/arena-model.js" defer></script>
+<script src="/twentynine-robotics-guides/arena-preview/line-recovery.js" defer></script>
+<script src="/twentynine-robotics-guides/arena-preview/opening-draft.js" defer></script>
+<script src="/twentynine-robotics-guides/arena-preview/modes-draft-lab.js" defer></script>
+<style>
+  .draft-lab { padding-top: 1rem; }
+  .draft-lab h1 { font-size: 1.65rem; letter-spacing: -.02em; }
+  .draft-lab .sim-layout { grid-template-columns: minmax(0,1fr) minmax(0,1fr); }
+  .draft-lab .arena-panel { position: sticky; top: .75rem; }
+  .draft-lab fieldset { margin-block: .7rem; }
+  .draft-step-actions { display: grid; grid-template-columns: repeat(3,1fr); gap: .4rem; margin-top: .55rem; }
+  .draft-step-actions button { font-size: .8rem; }
+  .draft-lab .controls > label { margin-top: .75rem; }
+  .draft-lab .lead { font-size: .95rem; }
+  #draft-error { color: var(--amber); font-size: .9rem; }
+  @media (max-width:620px) { .draft-lab .sim-layout { grid-template-columns: 1fr; } .draft-lab .arena-panel { position: static; } }
+</style>
+</head>
+<body>
+<main class="page draft-lab">
+  <h1>Build and test an opening</h1>
+  <p class="lead">Try the sample from the white line, then change one move. The draft stays in this browser. For a full match, take your draft to Practice Auto Modes.</p>
+  <div class="sim-layout">
+    <section class="arena-panel" aria-label="Draft test arena">
+      <div class="arena-heading"><span>48-inch arena</span><strong id="phase" role="status">Ready</strong></div>
+      <div class="buttons primary-controls"><button id="run" type="button" class="primary" form="draft">Test draft</button><button id="stop" type="button" disabled>Stop</button></div>
+      <svg id="ring" viewBox="-635 -635 1270 1270" role="img" aria-label="Mini Hunter in a circular arena with a white boundary">
+        <circle r="609.6" fill="#f8fafc"/><circle r="558.8" fill="#10141c"/>
+        <path id="trail" class="trail live"/><g id="robot" aria-hidden="true"></g>
+      </svg>
+      <dl class="readings">
+        <div><dt>Left / right line sensors</dt><dd id="sensors">—</dd></div>
+        <div><dt>Flag</dt><dd id="flag">Up</dd></div>
+      </dl>
+    </section>
+    <form class="controls" id="draft">
+      <div class="buttons"><button type="button" id="sample">Load sample</button><button type="button" id="add">Add step</button></div>
+      <label>Starting placement<select id="placement"><option value="3">Both sensors on white</option><option value="1">Left sensor on white</option><option value="2">Right sensor on white</option><option value="0">On black</option></select></label>
+      <div id="steps"></div>
+      <label>After last step<select id="base"><option value="0">Stop after opening</option><option value="1">Base Mode 1 · Creep forward</option><option value="2">Base Mode 2 · Spin left</option><option value="3">Base Mode 3 · Spin right</option><option value="4">Base Mode 4 · Search forward</option></select></label>
+      <p class="help">Line recovery pauses during the opening. It resumes if the draft continues into a base mode.</p>
+      <p id="draft-error" role="alert"></p>
+      <a id="practice" href="Enemy%20Detection%20-%20arena%20simulator.html?practice=auto" target="_blank" rel="noopener">Use this draft in Practice Auto Modes ↗</a>
+    </form>
+  </div>
+</main>
+</body>
+</html>

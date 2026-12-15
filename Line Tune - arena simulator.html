@@ -11,6 +11,22 @@
 <link rel="stylesheet" href="/twentynine-robotics-guides/_preview/palette.css">
 <link rel="stylesheet" href="/twentynine-robotics-guides/arena-preview/guide-palette.css">
 <script src="/twentynine-robotics-guides/_preview/guide-theme.js"></script>
+
+<script>
+  if (new URLSearchParams(location.search).get('embed') === '1') {
+    document.documentElement.classList.add('embedded');
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('placement').value = 'left-line';
+      document.getElementById('motion-controls').querySelector('[data-motion="variation"]').click();
+      document.getElementById('placement').dispatchEvent(new Event('change'));
+    });
+  }
+</script>
+<style>
+  .embedded body > header, .embedded .page > :is(.eyebrow,h1,.lead,.jump,#sinyas), .embedded #arena-title { display:none; }
+  .embedded main { padding-block: .75rem; }
+  @media (min-width: 620px) { .embedded .sim-layout { grid-template-columns: minmax(0,1fr) minmax(0,1fr); } }
+</style>
 </head>
 <body>
 <header><div class="page header"><strong>Twentynine Robotics</strong><a href="https://twentyninerobotics.github.io/twentynine-robotics-guides/mini-hunter/calibration/line-tune-v2-8.html">Published guide ↗</a><button type="button" class="preview-theme-toggle">Light mode</button></div></header>

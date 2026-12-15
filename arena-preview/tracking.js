@@ -3,7 +3,10 @@ const {clamp, point, edge, line, outer, move, drawRobot, robot, dynamics, random
 ArenaLab.motionControls(el('motion-controls'));
 const rad = Math.PI / 180;
 const dt = 0.01;
-const autoPractice = new URLSearchParams(location.search).get('practice') === 'auto';
+const query = new URLSearchParams(location.search);
+const autoPractice = query.get('practice') === 'auto';
+const customDraftMode = 7;
+const practiceDraft = autoPractice ? window.OpeningDraft?.parse(query.get('draft')) : null;
 const searchModes = ['1 · Creep forward', '2 · Spin left', '3 · Spin right', '4 · Search forward'];
 const searchDefaults = [20,35,35,30];
 const sensors = ArenaLab.distanceSensors;
@@ -50,6 +53,12 @@ if (autoPractice) {
   ['5 · Left opening', '6 · Right opening', '7 · Flag drop'].forEach((label, i) => {
     el('our-mode').add(new Option(label, i + 4));
   });
+  if (practiceDraft) {
+    el('our-mode').add(new Option('Custom draft from Modes Tune',customDraftMode,false,true));
+    const placement = {'0':'normal','1':'left-line','2':'right-line','3':'both-line'}[query.get('placement')];
+    if (placement) el('position').value = placement;
+    el('our-search').value = searchDefaults[practiceDraft.base - 1] ?? 20;
+  }
 }
 el('readings').innerHTML = sensors.map(([name], index) => `<div id="sensor${index}"><dt>${name}</dt><dd>—</dd></div>`).join('');
 el('beams').innerHTML = sensors.map((_, i) => `<path id="field${i}" class="field"/><line id="ray${i}" class="ray"/>`).join('');
@@ -307,15 +316,13 @@ function resolveContact(automated, a, b, at = time) {
 
 function driveFor(unit, target, setup, arena, at, battle, tune, opening = null) {
   if (unit.out) return [0,0];
+  if (opening) {
+    unit.action = 'Opening move · line sensing paused';
+    return opening;
+  }
   const fresh = unit.lineRun.phase === 'drive';
   const recovery = LineRecovery.step(unit.lineRun,unit,line(unit,arena.shape),at*1000,tune);
-  if (!recovery) {
-    if (opening) {
-      unit.action = 'Opening move';
-      return opening;
-    }
-    return steering(unit,target,setup,battle,at);
-  }
+  if (!recovery) return steering(unit,target,setup,battle,at);
   if (fresh) {
     unit.previousError = unit.direction = null;
     unit.rate = unit.nearSteer = unit.lockedUntil = 0;
@@ -329,10 +336,21 @@ function stepPair(arena, first, second, at, advance = true) {
   const battle = arena.mode === 'battle';
   const auto = battle || autoPractice;
   const mode = arena.our.base;
-  const options = mode >= searchModes.length ? {...arena.our, base: 0} : arena.our;
+  const custom = autoPractice && mode === customDraftMode ? practiceDraft : null;
+  const draftStep = custom && OpeningDraft.at(custom.steps,at*1000);
+  const options = mode >= searchModes.length
+    ? {...arena.our, base: custom?.base ? custom.base - 1 : 0}
+    : arena.our;
   const left = mode === 4;
-  const opening = !autoPractice || (mode !== 4 && mode !== 5) || at >= .625 ? null
+  const opening = custom ? draftStep.command
+    : !autoPractice || (mode !== 4 && mode !== 5) || at >= .625 ? null
     : at < .075 ? (left ? [-100,100] : [100,-100]) : (left ? [100,30] : [30,100]);
+  if (custom && !opening && !custom.base) {
+    first.command = [0,0];
+    first.action = 'Opening complete · stopped';
+    first.draftFinished = true;
+    return null;
+  }
   const target = targetFor(sample(first,second,at,arena),options,first,auto);
   first.command = driveFor(first,target,options,arena,at,auto,arena.lineTune,opening);
   second.command = battle
@@ -359,8 +377,9 @@ function tick() {
   if (target && a.action !== 'Line recovery' && a.response === null && a.command.some(value => Math.abs(value)>0)) {
     a.response = Math.round((time-a.firstSeen)*1000);
   }
-  if (a.out || b.out || elapsed >= (config.mode === 'battle' ? 30 : 45)) {
-    outcome = a.out && b.out ? 'Both out' : a.out ? 'Mini Hunter out' : b.out ? 'Target out' : 'Time complete';
+  if (a.draftFinished || a.out || b.out || elapsed >= (config.mode === 'battle' ? 30 : 45)) {
+    outcome = a.draftFinished ? 'Opening complete · stopped'
+      : a.out && b.out ? 'Both out' : a.out ? 'Mini Hunter out' : b.out ? 'Target out' : 'Time complete';
     running = false;
     el('status').textContent = 'Run complete. Reset to try another setting.';
   }
