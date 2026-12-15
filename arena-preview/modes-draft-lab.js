@@ -105,7 +105,9 @@
     });
     get('steps').replaceChildren(...rows);
     get('add').disabled = rows.length === 8;
-    if (focusStep !== undefined) rows[focusStep]?.querySelector('select').focus();
+    if (focusStep !== undefined) {
+      rows[focusStep]?.querySelector('select').focus({preventScroll:true});
+    }
     change();
   }
 

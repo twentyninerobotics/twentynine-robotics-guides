@@ -7,3 +7,13 @@
 .controls label.variation{display:flex;align-items:center;align-self:end;min-height:44px;gap:.45rem}.controls input[type="checkbox"]{width:18px;min-height:18px;margin:0;accent-color:#7de5be}
 .robot-ghost{opacity:.42;pointer-events:none}
 .placement-control,.placement-control+.row{margin-top:.6rem}
+
+.calibration-simulator { overflow-anchor: none; }
+.calibration-simulator .arena-heading {
+  display: grid;
+  gap: .15rem;
+}
+.calibration-simulator #phase {
+  min-block-size: 2lh;
+}
+.calibration-simulator #ring { aspect-ratio: 1; }

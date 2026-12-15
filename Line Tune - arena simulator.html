@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Line Tune Arena Simulator · Mini Hunter V2.8</title>
-<link rel="stylesheet" href="/twentynine-robotics-guides/arena-preview/simulator.css">
+<link rel="stylesheet" href="/twentynine-robotics-guides/arena-preview/simulator.css?v=stable-arena">
 <script src="/twentynine-robotics-guides/arena-preview/arena-model.js" defer></script>
 <script src="/twentynine-robotics-guides/arena-preview/line-recovery.js" defer></script>
-<script src="/twentynine-robotics-guides/arena-preview/simulator.js" defer></script>
+<script src="/twentynine-robotics-guides/arena-preview/simulator.js?v=stable-arena" defer></script>
 <link rel="stylesheet" href="/twentynine-robotics-guides/_preview/palette.css">
 <link rel="stylesheet" href="/twentynine-robotics-guides/arena-preview/guide-palette.css">
 <script src="/twentynine-robotics-guides/_preview/guide-theme.js"></script>
@@ -18,7 +18,7 @@
     document.addEventListener('DOMContentLoaded', () => {
       document.getElementById('placement').value = 'left-line';
       document.getElementById('motion-controls').querySelector('[data-motion="variation"]').click();
-      document.getElementById('placement').dispatchEvent(new Event('change'));
+      document.getElementById('placement').dispatchEvent(new Event('input'));
     });
   }
 </script>
@@ -28,7 +28,7 @@
   @media (min-width: 620px) { .embedded .sim-layout { grid-template-columns: minmax(0,1fr) minmax(0,1fr); } }
 </style>
 </head>
-<body>
+<body class="calibration-simulator">
 <header><div class="page header"><strong>Twentynine Robotics</strong><a href="https://twentyninerobotics.github.io/twentynine-robotics-guides/mini-hunter/calibration/line-tune-v2-8.html">Published guide ↗</a><button type="button" class="preview-theme-toggle">Light mode</button></div></header>
 <main class="page">
   <p class="eyebrow">Mini Hunter V2.8 · Line Tune preview</p>

@@ -90,12 +90,17 @@ function path(points) {
   return points.map(([x, y], index) => `${index ? 'L' : 'M'}${x} ${y}`).join(' ');
 }
 
+function updateReading(id, value) {
+  const element = find(id);
+  if (element.textContent !== value) element.textContent = value;
+}
+
 function draw() {
   const hit = readSensors(model.pose, settings.shape);
   const compatible = saved?.shape === settings.shape;
   find('circle-arena').setAttribute('visibility', settings.shape === 'circle' ? 'visible' : 'hidden');
   find('square-arena').setAttribute('visibility', settings.shape === 'square' ? 'visible' : 'hidden');
-  find('arena-description').textContent = `48-inch ${settings.shape} · 2-inch white line`;
+  updateReading('arena-description', `48-inch ${settings.shape} · 2-inch white line`);
   drawRobot(find('robot'), model.pose, hit);
   find('live-trail').setAttribute('d', path(model.trail));
   find('saved-trail').setAttribute('d', compatible ? path(saved.trail) : '');
@@ -104,15 +109,15 @@ function draw() {
   if (compatible) {
     drawRobot(ghost, saved.pose, 0);
   }
-  find('phase').textContent = model.done || (running ? phaseNames[model.phase] : model.total ? 'Paused' : 'Ready');
-  find('hit').textContent = hitNames[model.hit];
-  find('sensors').textContent = `${hit & 1 ? 'White' : 'Black'} / ${hit & 2 ? 'White' : 'Black'}`;
-  find('reverse').textContent = model.backup ? `${model.backup[0]} mm · ${model.backup[1]} ms` : '—';
-  find('pivot').textContent = model.pivot ? model.pivot[2] ? 'Skipped (0 ms)' : `${model.pivot[0]}°${model.pivot[0] ? model.pivot[1] > 0 ? ' right' : ' left' : ''}` : '—';
-  find('baseline').textContent = saved ? compatible
+  updateReading('phase', model.done || (running ? phaseNames[model.phase] : model.total ? 'Paused' : 'Ready'));
+  updateReading('hit', hitNames[model.hit]);
+  updateReading('sensors', `${hit & 1 ? 'White' : 'Black'} / ${hit & 2 ? 'White' : 'Black'}`);
+  updateReading('reverse', model.backup ? `${model.backup[0]} mm · ${model.backup[1]} ms` : '—');
+  updateReading('pivot', model.pivot ? model.pivot[2] ? 'Skipped (0 ms)' : `${model.pivot[0]}°${model.pivot[0] ? model.pivot[1] > 0 ? ' right' : ' left' : ''}` : '—');
+  updateReading('baseline', saved ? compatible
     ? `Saved run: ${saved.description}${saved.backup ? ` · last reverse ${saved.backup[0]} mm` : ''}${saved.pivot ? ` · last pivot ${saved.pivot[0]}°` : ''}.`
-    : 'Saved path is hidden while viewing a different arena shape.' : 'No comparison path saved.';
-  find('run').textContent = running ? 'Pause' : model.total && !dirty && !model.done ? 'Resume' : 'Run';
+    : 'Saved path is hidden while viewing a different arena shape.' : 'No comparison path saved.');
+  updateReading('run', running ? 'Pause' : model.total && !dirty && !model.done ? 'Resume' : 'Run');
   find('save').disabled = running || model.trail.length < 2;
   find('clear').disabled = !saved;
 }

@@ -4,29 +4,28 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Test an opening draft · Mini Hunter</title>
-<link rel="stylesheet" href="/twentynine-robotics-guides/arena-preview/simulator.css">
+<link rel="stylesheet" href="/twentynine-robotics-guides/arena-preview/simulator.css?v=stable-arena">
 <link rel="stylesheet" href="/twentynine-robotics-guides/_preview/palette.css">
 <link rel="stylesheet" href="/twentynine-robotics-guides/arena-preview/guide-palette.css">
 <script src="/twentynine-robotics-guides/_preview/guide-theme.js" defer></script>
 <script src="/twentynine-robotics-guides/arena-preview/arena-model.js" defer></script>
 <script src="/twentynine-robotics-guides/arena-preview/line-recovery.js" defer></script>
 <script src="/twentynine-robotics-guides/arena-preview/opening-draft.js" defer></script>
-<script src="/twentynine-robotics-guides/arena-preview/modes-draft-lab.js" defer></script>
+<script src="/twentynine-robotics-guides/arena-preview/modes-draft-lab.js?v=stable-arena" defer></script>
 <style>
   .draft-lab { padding-top: 1rem; }
   .draft-lab h1 { font-size: 1.65rem; letter-spacing: -.02em; }
   .draft-lab .sim-layout { grid-template-columns: minmax(0,1fr) minmax(0,1fr); }
-  .draft-lab .arena-panel { position: sticky; top: .75rem; }
   .draft-lab fieldset { margin-block: .7rem; }
   .draft-step-actions { display: grid; grid-template-columns: repeat(3,1fr); gap: .4rem; margin-top: .55rem; }
   .draft-step-actions button { font-size: .8rem; }
   .draft-lab .controls > label { margin-top: .75rem; }
   .draft-lab .lead { font-size: .95rem; }
   #draft-error { color: var(--amber); font-size: .9rem; }
-  @media (max-width:620px) { .draft-lab .sim-layout { grid-template-columns: 1fr; } .draft-lab .arena-panel { position: static; } }
+  @media (max-width:620px) { .draft-lab .sim-layout { grid-template-columns: 1fr; } }
 </style>
 </head>
-<body>
+<body class="calibration-simulator">
 <main class="page draft-lab">
   <h1>Build and test an opening</h1>
   <p class="lead">Try the sample from the white line, then change one move. The draft stays in this browser. For a full match, take your draft to Practice Auto Modes.</p>
