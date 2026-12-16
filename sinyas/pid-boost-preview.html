@@ -2,110 +2,81 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PID turn boost practice</title>
+<title>Compare two boost delays</title>
 <style>
-  :root {
-    color-scheme: light dark;
-    --edge: light-dark(#dedad9, #494143);
-    --panel: light-dark(#f9f7f7, #201c1d);
-    --accent: light-dark(#a53642, #ed9099);
-    --target: light-dark(#276753, #79c6ae);
-  }
-  * { box-sizing: border-box; }
-  body { margin: 0; font: 1rem/1.45 system-ui, sans-serif; color: CanvasText; }
-  main { display: grid; gap: 1rem; max-width: 48rem; margin-inline: auto; padding: clamp(.8rem, 3vw, 1.5rem); border: 1px solid var(--edge); border-radius: 10px; background: var(--panel); }
-  p, h1 { margin: 0; }
-  h1 { font-size: 1.22rem; }
-  .settings { display: grid; gap: .7rem 1.25rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); }
-  label { display: flex; justify-content: space-between; align-items: baseline; gap: .5rem; font-weight: 600; }
-  strong, output { font-variant-numeric: tabular-nums; }
-  input[type=range] { width: 100%; min-height: 30px; margin: 0; accent-color: var(--accent); }
-  select { width: 100%; min-height: 40px; margin-top: .35rem; padding: 0 .4rem; font: inherit; color: CanvasText; background: Canvas; border: 1px solid var(--edge); border-radius: 5px; }
-  .timeline { display: grid; gap: .45rem; font-size: .875rem; }
-  .lane { position: relative; height: .7rem; overflow: hidden; background: var(--edge); border-radius: 5px; }
-  .lane span { position: absolute; inset-block: 0; }
-  #target-bar { background: var(--target); }
-  #pivot-bar span { background: var(--accent); }
-  .scale { display: flex; justify-content: space-between; }
-  #result { min-height: 3em; }
-  #state { display: block; }
-  @media (max-width: 420px) {
-    main { gap: .75rem; }
-    .settings { row-gap: .45rem; }
-    .timeline { gap: .35rem; }
-  }
+  :root { color-scheme:light dark; --line:light-dark(#dacece,#514447); --panel:light-dark(#faf7f7,#201c1d); --accent:light-dark(#992f3c,#f49ba4); }
+  * { box-sizing:border-box; }
+  body { margin:0; font:1rem/1.4 system-ui,sans-serif; color:CanvasText; }
+  main { max-width:48rem; margin:auto; padding:clamp(.85rem,3vw,1.4rem); display:grid; gap:.85rem; border:1px solid var(--line); border-radius:10px; background:var(--panel); }
+  h1,p { margin:0; }
+  h1 { font-size:1.2rem; }
+  .buttons { display:flex; flex-wrap:wrap; gap:.5rem; }
+  button { min-height:40px; padding:.35rem .75rem; font:inherit; font-weight:600; background:Canvas; color:CanvasText; border:1px solid var(--line); border-radius:5px; cursor:pointer; }
+  button[aria-pressed=true] { border-color:var(--accent); color:var(--accent); box-shadow:inset 0 0 0 1px var(--accent); }
+  .scene { position:relative; height:152px; border:1px solid var(--line); border-radius:10px; overflow:hidden; background:Canvas; }
+  .lane { position:absolute; top:12px; font-size:.74rem; transform:translateX(-50%); white-space:nowrap; }
+  .left { left:22%; } .center { left:50%; }
+  #target { position:absolute; top:36px; left:22%; width:25px; height:25px; transform:translateX(-50%); border:2px solid #7a471c; border-radius:5px; background:#efb369; }
+  .robot { position:absolute; bottom:8px; left:50%; width:78px; height:78px; transform:translateX(-50%); }
+  #turn { position:absolute; bottom:16px; left:calc(50% - 75px); color:var(--accent); font-size:1.9rem; font-weight:bold; }
+  label { display:flex; justify-content:space-between; gap:.5rem; font-weight:600; }
+  input { width:100%; min-height:24px; margin:0; accent-color:var(--accent); }
+  .reading { min-height:5.5rem; padding:.6rem .75rem; border-left:3px solid var(--accent); border-radius:5px; background:Canvas; }
+  .reading p { margin-top:.2rem; }
 </style>
 <main>
-  <h1>When does the robot boost its turn?</h1>
-  <p>A close target starts on the left. Compare a <strong>240 ms</strong> delay with <strong>500 ms</strong>.</p>
-  <div class="settings">
-    <div>
-      <label for="delay">Boost delay <output id="delay-value" for="delay">500 ms</output></label>
-      <input id="delay" type="range" min="100" max="1000" step="10" value="500">
-    </div>
-    <div>
-      <label for="power">Boost power <output id="power-value" for="power">80%</output></label>
-      <input id="power" type="range" min="1" max="100" value="80">
-    </div>
-    <div>
-      <label for="target">Target movement</label>
-      <select id="target">
-        <option value="1160">Stays on the left</option>
-        <option value="300">Moves to center at 300 ms</option>
-      </select>
-    </div>
+  <h1>Will the boost start before the target centers?</h1>
+  <p>The orange target starts close on the left and reaches the middle at <strong>300 ms</strong>. Try both delays while the target is still on the left at <strong>260 ms</strong>.</p>
+  <div class="buttons" role="group" aria-label="Example boost delay">
+    <button type="button" data-delay="240" aria-pressed="true">240 ms delay</button>
+    <button type="button" data-delay="500" aria-pressed="false">500 ms delay</button>
   </div>
-  <div class="timeline">
-    <span>Target on the left</span>
-    <div class="lane" aria-hidden="true"><span id="target-bar"></span></div>
-    <span>Boost pivot</span>
-    <div class="lane" id="pivot-bar" aria-hidden="true"></div>
-    <div class="scale"><span>0 ms</span><span>1160 ms</span></div>
-    <label for="time">Scrub through the test <output id="time-value" for="time">350 ms</output></label>
-    <input id="time" type="range" min="0" max="1160" step="10" value="350">
-    <strong id="state"></strong>
+  <div class="scene" aria-hidden="true">
+    <span class="lane left">Front left</span>
+    <span class="lane center">Front center</span>
+    <span id="target"></span>
+    <span id="turn">↶</span>
+    <img class="robot" alt="" src="/twentynine-robotics-guides/twentynine-robotics-guides/docs/assets/images/mini-hunter/mini-hunter-top.svg">
   </div>
-  <p id="result" role="status"></p>
+  <div>
+    <label for="time">Move through the example <output id="clock" for="time">260 ms</output></label>
+    <input id="time" type="range" min="0" max="600" step="10" value="260">
+  </div>
+  <div class="reading">
+    <strong id="state" aria-live="polite">Target on the left · boosting left</strong>
+    <p id="explanation">The boost starts at 240 ms and stops at 300 ms when the target centers. That gives 60 ms of extra turning power.</p>
+  </div>
 </main>
 <script>
-  const delay = document.querySelector('#delay');
-  const power = document.querySelector('#power');
-  const target = document.querySelector('#target');
+  const buttons = document.querySelectorAll('[data-delay]');
   const time = document.querySelector('#time');
-  const targetBar = document.querySelector('#target-bar');
-  const pivotBar = document.querySelector('#pivot-bar');
-  const result = document.querySelector('#result');
-  const duration = Number(time.max);
-  const burst = 160;
-  const percent = (ms) => `${100 * ms / duration}%`;
+  const state = document.querySelector('#state');
+  const centersAt = 300;
+  let delay = 240;
 
   function render() {
-    const wait = Number(delay.value);
-    const leftUntil = Number(target.value);
     const now = Number(time.value);
-    const boosting = now < leftUntil && now % (wait + burst) >= wait;
-    document.querySelector('#delay-value').value = `${wait} ms`;
-    document.querySelector('#power-value').value = `${power.value}%`;
-    document.querySelector('#time-value').value = `${now} ms`;
-    targetBar.style.width = percent(leftUntil);
-    const turns = [];
-    for (let start = wait; start < leftUntil; start += wait + burst) {
-      const bar = document.createElement('span');
-      bar.style.left = percent(start);
-      bar.style.width = percent(Math.min(burst, leftUntil - start));
-      turns.push(bar);
-    }
-    pivotBar.replaceChildren(...turns);
-    document.querySelector('#state').textContent = now >= leftUntil && leftUntil < duration
-      ? 'Target centered · boost off'
-      : boosting ? `Boosting left at ${power.value}%` : 'Normal PID steering';
-    const explanation = wait >= leftUntil
-      ? 'The target centers before the delay finishes. No boost.'
-      : `First boost at ${wait} ms for ${Math.min(burst, leftUntil - wait)} ms at ${power.value}% power.`;
-    if (result.textContent !== explanation) result.textContent = explanation;
+    const centered = now >= centersAt;
+    const boosting = !centered && now >= delay;
+    document.querySelector('#clock').value = now + ' ms';
+    document.querySelector('#target').style.left = centered ? '50%' : '22%';
+    document.querySelector('#turn').hidden = !boosting;
+    const message = centered
+      ? delay < centersAt ? 'Target centered · boost ended' : 'Target centered · no boost'
+      : boosting ? 'Target on the left · boosting left' : 'Target on the left · normal PID steering';
+    if (state.textContent !== message) state.textContent = message;
+    document.querySelector('#explanation').textContent = delay < centersAt
+      ? 'The boost starts at 240 ms and stops at 300 ms when the target centers. That gives 60 ms of extra turning power.'
+      : 'The target centers at 300 ms, before the 500 ms wait finishes. Normal PID steers throughout the example.';
+    buttons.forEach(button => button.setAttribute('aria-pressed', Number(button.dataset.delay) === delay));
   }
 
-  for (const control of [delay, power, target, time]) control.addEventListener('input', render);
+  buttons.forEach(button => button.addEventListener('click', () => {
+    delay = Number(button.dataset.delay);
+    time.value = 260;
+    render();
+  }));
+  time.addEventListener('input', render);
   render();
 </script>
 </html>
