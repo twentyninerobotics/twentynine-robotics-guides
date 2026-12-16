@@ -104,6 +104,8 @@ The OLED follows the saved setting. You can try the other method in Sinyas first
 
 ## 4 Tune PID Beta
 
+[Try the interactive boost-delay example](enemy-lessons/pid.html#try-close-target-turn-boost).
+
 | Control | What it does | What to try |
 | --- | --- | --- |
 | **Kp** | Sets how strongly the robot reacts when the target is off-center. | Raise it slightly if turning toward the target is too slow. Lower it if the robot repeatedly swings past the target. |

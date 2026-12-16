@@ -9,9 +9,20 @@ permalink: /sinyas/releases.html
 
 Download a signed Android APK and see what changed in each version. Sinyas requires Android 7.0 or later. For pairing and installation steps, see the [Sinyas setup guide](./#1-install-sinyas).
 
+## V1.1.5
+
+**Latest release · build 21**
+
+- Adjust the Mini Hunter PID boost delay from 100 to 1000 ms on compatible firmware.
+- Compare 240 ms and 500 ms in the [PID Tune guide](enemy-lessons/pid.html#try-close-target-turn-boost).
+
+[Download the signed Android APK](https://github.com/twentyninerobotics/twentynine-robotics-guides/releases/download/sinyas-v1.1.5/Sinyas-1.1.5-build21.apk) · [SHA-256 checksum](https://github.com/twentyninerobotics/twentynine-robotics-guides/releases/download/sinyas-v1.1.5/Sinyas-1.1.5-build21.apk.sha256)
+
+---
+
 ## V1.1.1
 
-**Latest release** · November 28, 2026
+November 28, 2026
 
 - **Line Detection** puts the **1 kg**, **3 kg**, and three renameable custom profiles in one dropdown. Pick a profile to load its recovery settings, then use **Save to robot** to apply them.
 - **Wheel Alignment** adds separate trims for **25%**, **50%**, and **80%** forward power. Use **−** and **+** to make 0.5-point adjustments, or type a value. Saved trims apply to forward driving in RC and Auto.
