@@ -41,11 +41,11 @@ Normal PID can steer gently when an opponent is very close. That can make it har
 
 1. **The opponent appears on the left.** PID steers normally while the robot counts how long the opponent stays in the same sensor region.
 2. **The wait finishes.** If the opponent is still close and in that region, the robot boosts the turn for up to **160 ms**. The timer resets and any boost ends if the opponent centers, moves to another sensor region, leaves attack range, or disappears.
-3. **Try both delays below.** At **260 ms**, the **240 ms** setting is already boosting. The **500 ms** setting is still using normal PID. Move the time slider to **300 ms** to see what happens as the opponent centers.
+3. **Compare boost off and on.** The opponent starts close on the front left in both arenas. Run both robots with the boost delay at 500 ms. Lower it to 240 ms and run them again to see the boost start sooner. The example shows steering with no forward drive.
 
 On a compatible app and firmware, open **Enemy Detection → PID** and turn on **Close target turn boost**. Tap the displayed **Boost delay** to set when the pivot starts, from **100 to 1000 ms**. Set **Boost power** to choose how hard the pivot turns, from **1 to 100%**.
 
-<iframe width="100%" height="540" style="display:block;border:0" loading="lazy" title="PID turn boost practice" src="../pid-boost-preview.html?v=worked-example"></iframe>
+<iframe width="100%" height="570" style="display:block;border:0" loading="lazy" title="PID turn boost practice" src="../pid-boost-preview.html?v=side-by-side"></iframe>
 
 <p><a href="../pid-boost-preview.html">Open the practice in its own tab</a></p>
 
