@@ -37,15 +37,15 @@ The app exposes Kp and Kd. It does not have a Ki slider. The matching firmware�
 
 ## Try close target turn boost
 
-Turn on **Close target turn boost** in the **PID** tab on a compatible app and firmware. A close target that stays in the same off-center sensor region starts a timer. When that timer finishes, the robot pivots toward the target for up to **160 ms**.
+Normal PID can steer gently when an opponent is very close. That can make it hard for a 3 kg Mini Hunter to swing around while the opponent pushes against one side. **Close target turn boost** adds a brief, stronger turn toward a close opponent that stays on that side.
 
-- **Boost delay** is how long the robot waits before the pivot. In Sinyas, tap **Boost delay · 500 ms** below the boost switch, enter a value from **100 to 1000 ms**, and tap **Apply**. The button shows your new delay.
-- **Boost power** sets how hard the robot pivots, from **1 to 100%**.
-- If the target centers, moves to a different sensor region, leaves attack range, or disappears, the timer resets and an active boost ends.
+1. **The opponent appears on the left.** PID steers normally while the robot counts how long the opponent stays in the same sensor region.
+2. **The wait finishes.** If the opponent is still close and in that region, the robot boosts the turn for up to **160 ms**. The timer resets and any boost ends if the opponent centers, moves to another sensor region, leaves attack range, or disappears.
+3. **Try both delays below.** At **260 ms**, the **240 ms** setting is already boosting. The **500 ms** setting is still using normal PID. Move the time slider to **300 ms** to see what happens as the opponent centers.
 
-In the preview, choose **Moves to center at 300 ms**. Try **240 ms** to see a boost start and end early. Change back to **500 ms** to see the same target center before the boost can start. Change **Boost power** to see which part of the result changes.
+On a compatible app and firmware, open **Enemy Detection → PID** and turn on **Close target turn boost**. Tap the displayed **Boost delay** to set when the pivot starts, from **100 to 1000 ms**. Set **Boost power** to choose how hard the pivot turns, from **1 to 100%**.
 
-<iframe width="100%" height="640" style="display:block;border:0" loading="lazy" title="PID turn boost practice" src="../pid-boost-preview.html"></iframe>
+<iframe width="100%" height="540" style="display:block;border:0" loading="lazy" title="PID turn boost practice" src="../pid-boost-preview.html?v=worked-example"></iframe>
 
 <p><a href="../pid-boost-preview.html">Open the practice in its own tab</a></p>
 
