@@ -54,7 +54,7 @@ At **0.0** the trim applies no correction. The number changes motor power. Real 
 3. Tap **Stop**, then **Save to robot**. The saved correction applies to forward drive in RC and Auto. During the test, detecting a line or losing phone commands also stops the robot.
 
 <nav class="calibration-route-nav calibration-lesson-nav" aria-label="Lesson navigation">
-  <a href="../../sinyas/enemy-tuning.html">← Enemy Detection</a>
+  <a href="enemy-tuning.html">← Enemy Detection</a>
   <a href="sinyas-v2-8.html">All V2.8 lessons</a>
   <a href="modes-tune-v2-8.html">Modes Tune →</a>
 </nav>

@@ -146,7 +146,7 @@ Start at [Sensor Check](../mini-hunter/calibration/sensor-check-v2-8.html#check-
       <figcaption><strong>On your phone.</strong> Pick the tracking method at the top and check the sensor readings before moving the robot.</figcaption>
     </figure>
 
-The [full enemy tuning lesson](enemy-tuning.html) explains how to read the sensors, adjust each method, compare the results, and save the supported settings.
+The [full enemy tuning lesson](../mini-hunter/calibration/enemy-tuning.html) explains how to read the sensors, adjust each method, compare the results, and save the supported settings.
 
 ## 8 Build and test your first opening
 

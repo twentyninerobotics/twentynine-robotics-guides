@@ -14,7 +14,7 @@ Download a signed Android APK and see what changed in each version. Sinyas requi
 **Latest release · build 21**
 
 - Adjust the Mini Hunter PID boost delay from 100 to 1000 ms on compatible firmware.
-- Compare 240 ms and 500 ms in the [PID Tune guide](enemy-lessons/pid.html#try-close-target-turn-boost).
+- Compare 240 ms and 500 ms in the [PID Tune guide](../mini-hunter/calibration/enemy-lessons/pid.html#try-close-target-turn-boost).
 
 [Download the signed Android APK](https://github.com/twentyninerobotics/twentynine-robotics-guides/releases/download/sinyas-v1.1.5/Sinyas-1.1.5-build21.apk) · [SHA-256 checksum](https://github.com/twentyninerobotics/twentynine-robotics-guides/releases/download/sinyas-v1.1.5/Sinyas-1.1.5-build21.apk.sha256)
 

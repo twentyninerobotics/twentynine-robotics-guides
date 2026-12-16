@@ -2,8 +2,8 @@
 layout: default
 title: "Test PID Beta steering"
 description: "Watch how the robot adjusts its turn as the target moves."
-permalink: /sinyas/enemy-lessons/pid.html
-guide_parent: /sinyas/enemy-tuning.html
+permalink: /mini-hunter/calibration/enemy-lessons/pid.html
+guide_parent: /mini-hunter/calibration/enemy-tuning.html
 ---
 
 <p class="lesson-position">Lesson 5 of 8</p>
@@ -24,7 +24,7 @@ The app exposes Kp and Kd. It does not have a Ki slider. The matching firmwareâ€
 1. Switch to **PID** and note the numbers on screen. The defaults are **Kp 0.600**, **Kd 0.010**, and **Turn limit 50%**. A compatible board can send its own saved settings when it connects.
 
     <figure class="guide-figure guide-figure--compact step-figure">
-      <a href="../../assets/images/sinyas/calibration-enemy.png"><img src="../../assets/images/sinyas/calibration-enemy.png" width="1170" height="520" alt="PID selected with Kp, Kd, Turn limit, and sensor readings" loading="lazy"></a>
+      <a href="../../../assets/images/sinyas/calibration-enemy.png"><img src="../../../assets/images/sinyas/calibration-enemy.png" width="1170" height="520" alt="PID selected with Kp, Kd, Turn limit, and sensor readings" loading="lazy"></a>
       <figcaption>PID shows Kp, Kd, and Turn limit. Scroll down for Forward speed on shorter phones. The simulator supplies the example readings.</figcaption>
     </figure>
 

@@ -78,5 +78,5 @@ On supported firmware, **Both → Recovery attempts** sets how many consecutive 
 <nav class="calibration-route-nav calibration-lesson-nav" aria-label="Lesson navigation">
   <a href="motor-check-v2-8.html">← Motor Check</a>
   <a href="sinyas-v2-8.html">All V2.8 lessons</a>
-  <a href="../../sinyas/enemy-tuning.html">Enemy Detection →</a>
+  <a href="enemy-tuning.html">Enemy Detection →</a>
 </nav>

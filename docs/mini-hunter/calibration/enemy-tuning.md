@@ -1,5 +1,6 @@
 ---
 layout: default
+permalink: /mini-hunter/calibration/enemy-tuning.html
 title: Tune Enemy Detection in Sinyas
 description: Choose Classic or PID Beta, test each setting, read the sensors, and check what the Mini Hunter saves.
 ---
@@ -23,8 +24,8 @@ There is no single best choice for every robot. Try both with the same target, d
 
 <figure class="guide-figure step-figure">
   <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="../assets/images/mini-hunter/calibration/enemy-tracking.png">
-    <img src="../assets/images/mini-hunter/calibration/enemy-tracking.gif" width="900" height="328" alt="Animation comparing a fixed-power Classic pivot with PID Beta steering that eases as the target centers" loading="lazy">
+    <source media="(prefers-reduced-motion: reduce)" srcset="../../assets/images/mini-hunter/calibration/enemy-tracking.png">
+    <img src="../../assets/images/mini-hunter/calibration/enemy-tracking.gif" width="900" height="328" alt="Animation comparing a fixed-power Classic pivot with PID Beta steering that eases as the target centers" loading="lazy">
   </picture>
   <figcaption><strong>Same target, two reactions.</strong> Classic uses a set turn power. PID Beta varies its turn power as the target moves.</figcaption>
 </figure>
@@ -36,7 +37,7 @@ There is no single best choice for every robot. Try both with the same target, d
 3. Tap **SW1** until the CAL menu shows **PID Tune**. Some earlier compatible builds show **Enemy Tune** or **Enemy Detection** for Classic.
 
     <figure class="guide-figure guide-figure--compact step-figure">
-      <a href="../assets/images/sinyas/oled/pid-menu.png"><img src="../assets/images/sinyas/oled/pid-menu.png" width="576" height="172" alt="PID Tune. SW2 to start." loading="lazy"></a>
+      <a href="../../assets/images/sinyas/oled/pid-menu.png"><img src="../../assets/images/sinyas/oled/pid-menu.png" width="576" height="172" alt="PID Tune. SW2 to start." loading="lazy"></a>
       <figcaption>PID Tune is selected.</figcaption>
     </figure>
 
@@ -45,14 +46,14 @@ There is no single best choice for every robot. Try both with the same target, d
     **When Classic is saved**, the board shows Enemy Tune with the exit instruction.
 
     <figure class="guide-figure guide-figure--compact step-figure">
-      <a href="../assets/images/mini-hunter/oled/v28-enemy-tune-open.png"><img src="../assets/images/mini-hunter/oled/v28-enemy-tune-open.png" width="576" height="172" alt="Enemy Tune. Hold to Exit." loading="lazy"></a>
+      <a href="../../assets/images/mini-hunter/oled/v28-enemy-tune-open.png"><img src="../../assets/images/mini-hunter/oled/v28-enemy-tune-open.png" width="576" height="172" alt="Enemy Tune. Hold to Exit." loading="lazy"></a>
       <figcaption>The Classic tool is open.</figcaption>
     </figure>
 
     **When PID is saved**, the board shows PID Tune with the same exit instruction.
 
     <figure class="guide-figure guide-figure--compact step-figure">
-      <a href="../assets/images/mini-hunter/oled/v28-pid-tune-open.png"><img src="../assets/images/mini-hunter/oled/v28-pid-tune-open.png" width="576" height="172" alt="PID Tune. Hold to Exit." loading="lazy"></a>
+      <a href="../../assets/images/mini-hunter/oled/v28-pid-tune-open.png"><img src="../../assets/images/mini-hunter/oled/v28-pid-tune-open.png" width="576" height="172" alt="PID Tune. Hold to Exit." loading="lazy"></a>
       <figcaption>The PID tool is open.</figcaption>
     </figure>
 
@@ -76,7 +77,7 @@ The OLED follows the saved setting. You can try the other method in Sinyas first
 **Optional OLED check.** From CAL Mode, open **Sensor Check** and tap **SW1** once to show **Enemy Check (cm)**. Read the three front sensors left to right. A five-sensor build adds the outer sensors on the next row.
 
 <figure class="guide-figure guide-figure--compact step-figure">
-  <a href="../assets/images/mini-hunter/calibration/mh-cal-v28-check-enemy-5.png"><img src="../assets/images/mini-hunter/calibration/mh-cal-v28-check-enemy-5.png" width="576" height="172" alt="V2.8 Enemy Check OLED showing example front and outer sensor distances in centimeters" loading="lazy"></a>
+  <a href="../../assets/images/mini-hunter/calibration/mh-cal-v28-check-enemy-5.png"><img src="../../assets/images/mini-hunter/calibration/mh-cal-v28-check-enemy-5.png" width="576" height="172" alt="V2.8 Enemy Check OLED showing example front and outer sensor distances in centimeters" loading="lazy"></a>
   <figcaption>These distances are examples. The numbers change with the target.</figcaption>
 </figure>
 
@@ -91,7 +92,7 @@ The OLED follows the saved setting. You can try the other method in Sinyas first
 1. Select **Classic**. Note the current turn power and delay so you can restore them.
 
     <figure class="guide-figure guide-figure--compact step-figure">
-      <a href="../assets/images/sinyas/calibration-classic.png"><img src="../assets/images/sinyas/calibration-classic.png" width="1170" height="520" alt="Sinyas Classic tab showing Test turn power and Turn delay on the left and sensor readings on the right" loading="lazy"></a>
+      <a href="../../assets/images/sinyas/calibration-classic.png"><img src="../../assets/images/sinyas/calibration-classic.png" width="1170" height="520" alt="Sinyas Classic tab showing Test turn power and Turn delay on the left and sensor readings on the right" loading="lazy"></a>
       <figcaption><strong>In Sinyas.</strong> Classic shows Test turn power and Turn delay. The example sensor readings are simulated.</figcaption>
     </figure>
 
@@ -118,7 +119,7 @@ The app exposes Kp and Kd. It does not have a Ki slider. The matching firmwareâ€
 1. Switch to **PID** and note the numbers on screen. The defaults are **Kp 0.600**, **Kd 0.010**, and **Turn limit 50%**. A compatible board can send its own saved settings when it connects.
 
     <figure class="guide-figure guide-figure--compact step-figure">
-      <a href="../assets/images/sinyas/calibration-enemy.png"><img src="../assets/images/sinyas/calibration-enemy.png" width="1170" height="520" alt="PID selected with Kp, Kd, Turn limit, and sensor readings" loading="lazy"></a>
+      <a href="../../assets/images/sinyas/calibration-enemy.png"><img src="../../assets/images/sinyas/calibration-enemy.png" width="1170" height="520" alt="PID selected with Kp, Kd, Turn limit, and sensor readings" loading="lazy"></a>
       <figcaption>PID shows Kp, Kd, and Turn limit. Scroll down for Forward speed on shorter phones. The simulator supplies the example readings.</figcaption>
     </figure>
 

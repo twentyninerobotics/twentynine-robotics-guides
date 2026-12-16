@@ -21,7 +21,7 @@ Sinyas is a landscape Android controller from Twentynine Robotics. Pair an HC-05
     <h2>Choose your setup</h2>
     <a class="directory-link" href="controller-reference.html"><span><strong>Controller screen reference</strong><small>Every phone screen, setting, status, backup, and diagnostic control.</small></span><span aria-hidden="true">→</span></a>
     <a class="directory-link" href="mini-hunter.html"><span><strong>Mini Hunter</strong><small>Drive, sensor tuning, opening drafts, and flag servo tests.</small></span><span aria-hidden="true">→</span></a>
-    <a class="directory-link" href="enemy-tuning.html"><span><strong>Enemy Detection Tuning</strong><small>Choose between Classic and PID Beta, test the controls, and save supported settings.</small></span><span aria-hidden="true">→</span></a>
+    <a class="directory-link" href="../mini-hunter/calibration/enemy-tuning.html"><span><strong>Enemy Detection Tuning</strong><small>Choose between Classic and PID Beta, test the controls, and save supported settings.</small></span><span aria-hidden="true">→</span></a>
     <a class="directory-link" href="hammerhead.html"><span><strong>Hammerhead</strong><small>Connect a Bluetooth-capable Hammerhead and use Drive.</small></span><span aria-hidden="true">→</span></a>
     <a class="directory-link" href="generic.html"><span><strong>Generic and custom projects</strong><small>Wire an HC-05 to an Arduino Uno or classic Nano and control its LED.</small></span><span aria-hidden="true">→</span></a>
   </section>

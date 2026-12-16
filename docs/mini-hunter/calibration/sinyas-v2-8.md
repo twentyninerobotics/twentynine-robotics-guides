@@ -13,7 +13,7 @@ Start with the checks on the robot. Then connect Sinyas to change how it moves. 
   <a id="sensor-check" href="sensor-check-v2-8.html"><strong>1. Sensor Check</strong><span>Set the line sensor thresholds and check distances on the OLED.</span></a>
   <a id="motor-check" href="motor-check-v2-8.html"><strong>2. Motor Check</strong><span>Use the OLED to test each wheel forward and backward.</span></a>
   <a id="line-detection" href="line-tune-v2-8.html"><strong>3. Line Tune</strong><span>Use Sinyas to adjust how the robot backs away and turns.</span></a>
-  <a id="enemy-detection-tuning" href="../../sinyas/enemy-tuning.html"><strong>4. Enemy Detection</strong><span>Compare Classic and PID Beta and learn what each control changes.</span></a>
+  <a id="enemy-detection-tuning" href="enemy-tuning.html"><strong>4. Enemy Detection</strong><span>Compare Classic and PID Beta and learn what each control changes.</span></a>
   <a id="wheel-alignment" href="wheel-alignment-v2-8.html"><strong>5. Wheel Alignment</strong><span>Use half-point trim adjustments to correct drift.</span></a>
   <a id="opening-moves-and-flag-settings" href="modes-tune-v2-8.html"><strong>6. Modes Tune</strong><span>Open the board tool, test a draft, and check the flag.</span></a>
 </div>
