@@ -9,9 +9,25 @@ permalink: /sinyas/releases.html
 
 Download a signed Android APK and see what changed in each version. Sinyas requires Android 7.0 or later. For pairing and installation steps, see the [Sinyas setup guide](./#1-install-sinyas).
 
+## V2.0 · New controller layout
+
+**Latest release · build 22**
+
+[Download Sinyas V2.0 for Android](https://github.com/twentyninerobotics/twentynine-robotics-guides/releases/download/sinyas-v2.0/Sinyas-2.0-build22.apk) · [SHA-256 checksum](https://github.com/twentyninerobotics/twentynine-robotics-guides/releases/download/sinyas-v2.0/Sinyas-2.0-build22.apk.sha256)
+
+Already using Sinyas? Install the update over the existing app to keep your settings.
+
+- **Home and Setup** use portrait on phones. Drive switches to landscape. Tablets use landscape throughout.
+- **Drive Setup** lets you move and resize the sticks and Start/Stop. On supported Mini Hunters, assign a movement sequence to A, B or C.
+- **Calibrate** brings together Auto modes, Line detection, Enemy detection and Wheel Alignment. Try a draft before saving it to the robot. Export line and mode presets as files.
+
+Open BT MODE for Drive or the matching CAL tool before connecting. The robot needs compatible firmware to report its features. PID tracking is in beta. [Explore Mini Hunter](../mini-hunter/).
+
+---
+
 ## V1.1.5
 
-**Latest release · build 21**
+**Previous release · build 21**
 
 - Adjust the Mini Hunter PID boost delay from 100 to 1000 ms on compatible firmware.
 - Compare 240 ms and 500 ms in the [PID Tune guide](../mini-hunter/calibration/enemy-lessons/pid.html#try-close-target-turn-boost).
