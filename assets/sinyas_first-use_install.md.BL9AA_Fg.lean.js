@@ -1,1 +1,4 @@
-import{_ as s,o as e,c as n,a3 as t}from"./chunks/framework.BLjm723o.js";const h=JSON.parse('{"title":"Install Sinyas on Android","description":"","frontmatter":{"title":"Install Sinyas on Android","outline":[2,3],"guideStyles":[],"guideScripts":[],"pageClass":"vp-student-guide","next":false},"headers":[],"relativePath":"sinyas/first-use/install.md","filePath":"sinyas/first-use/install.md"}'),i={name:"sinyas/first-use/install.md"};function o(l,a,r,d,p,c){return e(),n("div",null,[...a[0]||(a[0]=[t("",1)])])}const f=s(i,[["render",o]]);export{h as __pageData,f as default};
+import{_ as component,o as open,c as block,a3 as staticNode}from"./chunks/framework.BLjm723o.js";
+export const __pageData={"title":"Install Sinyas on Android","description":"","frontmatter":{"title":"Install Sinyas on Android","outline":[2,3],"guideStyles":[],"guideScripts":[],"pageClass":"vp-student-guide","next":false},"headers":[],"relativePath":"sinyas/first-use/install.md","filePath":"sinyas/first-use/install.md"};
+function render(){return open(),block("div",null,[staticNode("",1)])}
+export default component({name:__pageData.filePath},[["render",render]]);

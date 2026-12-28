@@ -1,1 +1,4 @@
-import{_ as t,o as s,c as n,a3 as i}from"./chunks/framework.BLjm723o.js";const u=JSON.parse('{"title":"Try Drive and Stop","description":"","frontmatter":{"title":"Try Drive and Stop","outline":[2,3],"guideStyles":[],"guideScripts":[],"pageClass":"vp-student-guide","next":false},"headers":[],"relativePath":"sinyas/first-use/drive.md","filePath":"sinyas/first-use/drive.md"}'),r={name:"sinyas/first-use/drive.md"};function a(o,e,d,l,c,g){return s(),n("div",null,[...e[0]||(e[0]=[i("",1)])])}const h=t(r,[["render",a]]);export{u as __pageData,h as default};
+import{_ as component,o as open,c as block,a3 as staticNode}from"./chunks/framework.BLjm723o.js";
+export const __pageData={"title":"Try Drive and Stop","description":"","frontmatter":{"title":"Try Drive and Stop","outline":[2,3],"guideStyles":[],"guideScripts":[],"pageClass":"vp-student-guide","next":false},"headers":[],"relativePath":"sinyas/first-use/drive.md","filePath":"sinyas/first-use/drive.md"};
+function render(){return open(),block("div",null,[staticNode("",1)])}
+export default component({name:__pageData.filePath},[["render",render]]);

@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Practice with Sinyas V2.0</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.45 system-ui;color:#132238;background:#f5f7fa}
+main{position:relative;max-width:390px;margin:auto}main.landscape{max-width:none}
+img{display:block;width:100%;height:auto}
+button{font:inherit;cursor:pointer;color:inherit;border:1px solid #7895ac;padding:.65rem;border-radius:.5rem;background:white;min-height:44px}
+#action,.pad{position:absolute;background:transparent;min-height:0;padding:0;border:0;border-radius:.5rem}
+#action{outline:3px solid #d31b2d;outline-offset:2px;box-shadow:0 0 0 5px white}
+#action:focus-visible,.pad:focus-visible{outline:3px solid #006094;outline-offset:3px}
+#android{padding:1rem;display:grid;gap:.65rem}#android p{margin:0}
+#android button{width:100%}#android button:enabled{outline:3px solid #d31b2d}
+.pad{touch-action:none;border-radius:50%}.pad span{position:absolute;top:50%;left:50%;width:30%;aspect-ratio:1;border-radius:50%;background:#2c99d6;transform:translate(-50%,-50%)}
+.pad:last-child span{background:white;border:2px solid #2c99d6}
+[hidden]{display:none!important}
+</style></head><body>
+<main>
+<img id="screen" alt="Sinyas V2.0 screen">
+<button id="action" type="button"></button>
+<div id="android" hidden><strong>Android Bluetooth · Practice</strong><p>Choose the robot with your serial number.</p><button id="pair">MiniHunterV2.8_0082</button><button id="return" disabled>Return to Sinyas</button></div>
+<button class="pad" aria-label="Throttle" hidden><span></span></button>
+<button class="pad" aria-label="Steering" hidden><span></span></button>
+</main>
+<script>
+const stage = document.querySelector('main')
+const screen = document.querySelector('#screen')
+const button = document.querySelector('#action')
+const android = document.querySelector('#android')
+const pads = [...document.querySelectorAll('.pad')]
+const targets = {
+  bluetooth: ['home','Open Bluetooth',16,191,358,56],
+  android: ['paired','Open Android settings',16,121,170,56],
+  connect: ['paired','Connect to MiniHunterV2.8_0082',284,300,80,56],
+  home: ['linked','Back to Home',4,9,40,46],
+  drive: ['ready','Open Drive',20,195,350,145],
+  speed: ['drive','Speed 1',.37,.24,.08,.15],
+  start: ['drive','Start',.40,.60,.20,.16],
+  'free-drive': ['driving','Hold Stop for two seconds',.40,.60,.20,.16]
+}
+let action,token,hold
+const send = (type,extra={})=>parent.postMessage({type,token,action,...extra},'*')
+const advance = ()=>send('sinyas-guide-action')
+function position(node,x,y,w,h){
+  Object.assign(node.style,{left:x*100+'%',top:y*100+'%',width:w*100+'%',height:h*100+'%'})
+}
+function show(){
+  clearTimeout(hold)
+  const phone = targets[action]
+  const landscape = ['speed','start','free-drive'].includes(action)
+  stage.classList.toggle('landscape',landscape)
+  const pairing = action==='pair'||action==='return'
+  android.hidden=!pairing
+  screen.hidden=pairing
+  button.hidden=!phone
+  pads.forEach(p=>p.hidden=action!=='free-drive')
+  if(pairing){
+    document.querySelector('#pair').disabled=action==='return'
+    document.querySelector('#pair').textContent=action==='return'?'MiniHunterV2.8_0082 · Paired':'MiniHunterV2.8_0082'
+    document.querySelector('#return').disabled=action!=='return'
+    return
+  }
+  const [name,label,x,y,w,h]=phone||[action?'paired':'ready','']
+  screen.src='illustrations/sinyas-v2/'+name+'.png'
+  screen.alt='Sinyas V2.0 · '+name
+  if(phone){
+    button.setAttribute('aria-label',label)
+    position(button,x/(landscape?1:390),y/(landscape?1:844),w/(landscape?1:390),h/(landscape?1:844))
+  }
+  position(pads[0],.10,.30,.22,.46)
+  position(pads[1],.68,.30,.22,.46)
+}
+window.addEventListener('message',e=>{
+  if(e.source!==parent || e.data?.type!=='sinyas-guide-step')return
+  action=e.data.action
+  token=e.data.token
+  show()
+})
+for(const id of ['pair','return'])document.querySelector('#'+id).onclick=advance
+button.onclick=()=>{if(action!=='free-drive')advance()}
+function stopHold(){
+  clearTimeout(hold)
+  button.getAnimations().forEach(a=>a.cancel())
+}
+function startHold(){
+  if(action!=='free-drive')return
+  stopHold()
+  button.animate([{background:'transparent'},{background:'#fcdbda99'}],{duration:2000})
+  hold=setTimeout(()=>{send('sinyas-guide-drive',{forward:0,turn:0});advance()},2000)
+}
+button.onpointerdown=e=>{button.setPointerCapture(e.pointerId);startHold()}
+button.onpointerup=button.onpointercancel=button.onlostpointercapture=stopHold
+button.onkeydown=e=>{if(!e.repeat&&[' ','Enter'].includes(e.key))startHold()}
+button.onkeyup=button.onblur=stopHold
+const values=[0,0]
+pads.forEach((pad,i)=>{
+  function move(e){
+    const rect=pad.getBoundingClientRect()
+    const v=i?(e.clientX-rect.left)/rect.width*2-1:1-(e.clientY-rect.top)/rect.height*2
+    values[i]=Math.max(-1,Math.min(1,v))
+    pad.firstElementChild.style[i?'left':'top']=50+(i?1:-1)*values[i]*33+'%'
+    send('sinyas-guide-drive',{forward:values[0],turn:values[1]})
+  }
+  pad.onpointerdown=e=>{pad.setPointerCapture(e.pointerId);move(e)}
+  pad.onpointermove=e=>{if(pad.hasPointerCapture(e.pointerId))move(e)}
+  pad.onpointerup=pad.onpointercancel=pad.onlostpointercapture=()=>{
+    values[i]=0
+    pad.firstElementChild.style[i?'left':'top']='50%'
+    send('sinyas-guide-drive',{forward:values[0],turn:values[1]})
+  }
+})
+new ResizeObserver(()=>send('sinyas-guide-size',{height:stage.offsetHeight})).observe(stage)
+send('sinyas-guide-ready')
+</script></body></html>

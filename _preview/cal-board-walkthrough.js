@@ -8,13 +8,7 @@
     ["Open the tool with SW2", "Tap the outlined SW2 to open Line Tune. Leave this screen open while Sinyas connects.", "v28-line-tune-open", "Line Tune. Open Sinyas Setup. Hold to Exit.", 0, "sw2"],
   ];
 
-  const appFrames = [
-    ["Connect to Mini Hunter", "With Line Tune open on the robot, tap Connect next to its paired Bluetooth name.", "", "", 3200],
-    ["Wait for the robot to reply", "Receiving and the Mini Hunter profile tell you the robot is ready.", "v111-bluetooth", "Bluetooth link Connected, Robot replies Receiving, and Mini Hunter profile", 3000],
-    ["Open the Sinyas menu", "Tap the highlighted menu button in the upper-left corner.", "v111-bluetooth", "Sinyas Bluetooth screen with the menu button highlighted", 2500],
-    ["Choose Line Detection Tuning", "Tap Line Detection Tuning in the Sinyas menu to match the Line Tune screen on the robot.", "v111-bluetooth", "Sinyas Bluetooth screen behind the menu", 3000],
-    ["Check the live readings", "Line Detection is open. The Live readings panel shows the left and right sensors. Keep Line Tune open on the robot.", "calibration-line", "Sinyas Line Detection screen with the Live readings panel highlighted"],
-  ];
+  const appScreens = new URL('illustrations/sinyas-v2/', document.currentScript.src);
 
   const sensorFrames = [
     ["Open Sensor Check", "Release SW1 and SW2 when the CAL Mode bar is full. Sensor Check is the first item. With the robot supported, tap SW2 to open Line Check.", "mh-cal-v28-sensor-menu", "Sensor Check", 3000, "sw2", "stand"],
@@ -75,7 +69,7 @@
       step = index;
       const [title, detail, image, alt, , switches, scene] = frames[index];
       figure.dataset.step = index;
-      figure.dataset.switches = switches ?? "";
+      figure.dataset.switches = typeof switches === "string" ? switches : "";
       const updateCaption = () => {
         if (step !== index) return;
         find("title").textContent = (index + 1) + " of " + frames.length + " · " + title;
@@ -178,14 +172,41 @@
     });
   }
 
-  setupWalkthrough("cal-sinyas-walkthrough", appFrames, (figure, index, image, alt) => {
-    const screen = figure.querySelector("[data-app-screen]");
-    screen.hidden = !image;
-    figure.querySelector("[data-app-paired]").hidden = Boolean(image);
-    figure.querySelector("[data-app-drawer]").hidden = index !== 3;
-    if (image) {
-      screen.src = "../../../../twentynine-robotics-guides/docs/assets/images/sinyas/" + image + ".png";
-      screen.alt = alt;
+  for (const guide of document.querySelectorAll('[data-app-flow]')) {
+    const frames = JSON.parse(guide.querySelector('script[data-app-frames]').textContent);
+    const stage = guide.querySelector('[data-app-stage]');
+    const screen = stage.querySelector('img');
+    const mark = stage.querySelector('[data-app-mark]');
+    const full = guide.querySelector('[data-app-full]');
+    const images = new Map();
+    for (const [, , name] of frames) {
+      const image = new Image();
+      image.src = new URL(name + '.png', appScreens).href;
+      images.set(name, image);
     }
-  });
+    let request = 0;
+    setupWalkthrough(guide.id, frames, (figure, index, name, alt) => {
+      const current = ++request;
+      const image = images.get(name);
+      const [x, y, width, height] = frames[index][5];
+      const reveal = () => {
+        if (current !== request) return;
+        screen.src = image.src;
+        screen.alt = alt;
+        full.href = image.src;
+        Object.assign(mark.style, {
+          left: x / 390 * 100 + '%', top: y / 844 * 100 + '%',
+          width: width / 390 * 100 + '%', height: height / 844 * 100 + '%'
+        });
+        mark.getAnimations().forEach(animation => animation.cancel());
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          mark.animate([{opacity: .35}, {opacity: 1}], {duration: 340, easing: 'ease-out'});
+        }
+      };
+      if (image.complete && image.naturalWidth) reveal();
+      else image.decode().then(reveal).catch(() => {
+        if (current === request) full.textContent = 'Open the screen in a new tab';
+      });
+    });
+  }
 })();

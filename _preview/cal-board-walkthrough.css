@@ -118,3 +118,49 @@
   .cal-physical-walkthrough .cal-robot-scene { aspect-ratio: 498 / 432; }
 }
 
+
+
+.cal-board-walkthrough[data-app-flow] {
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 1.25rem;
+}
+[data-app-flow] .v2-screen {
+  position: relative;
+  width: min(100%, 21rem);
+  margin: auto;
+  aspect-ratio: 390 / 844;
+  border-radius: 1rem;
+  overflow: hidden;
+  box-shadow: 0 0 0 1px var(--line);
+  background: #f5f7fa;
+}
+[data-app-flow] .v2-screen img { width: 100%; height: 100%; display: block; }
+[data-app-flow] [data-app-mark] {
+  position: absolute;
+  box-sizing: border-box;
+  border: 3px solid #cf202d;
+  box-shadow: 0 0 0 2px #fff;
+  border-radius: .6rem;
+  pointer-events: none;
+}
+[data-app-flow] .cal-board-controls { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); }
+[data-app-flow] .cal-board-controls button { min-height: 48px; }
+[data-app-flow] [data-cal-caption] { min-height: 9.5em; }
+[data-app-flow] [data-app-full] { display: inline-block; margin-top: .8rem; }
+[data-app-flow] figcaption { align-self: center; }
+[data-app-flow] .cal-app-note { margin-top: .85rem; font-size: .9rem; }
+.guide-figure.v2-phone { width: min(100%, 25rem); margin-inline: auto; }
+.guide-figure.v2-phone img { width: 100%; height: auto; }
+@media (min-width: 45rem) {
+  .cal-board-walkthrough[data-app-flow] { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); }
+}
+
+@media (max-width: 44.99rem) {
+  .cal-board-walkthrough[data-app-flow] { gap: .75rem; }
+  [data-app-flow] .v2-screen { max-width: min(100%, 45svh); }
+  [data-app-flow] [data-cal-caption] { min-height: 0; }
+  [data-app-flow] figcaption { display: flex; flex-direction: column; }
+  [data-app-flow] .cal-board-controls { gap: .45rem; }
+  [data-app-flow] .cal-board-controls button { line-height: 1.2; }
+}

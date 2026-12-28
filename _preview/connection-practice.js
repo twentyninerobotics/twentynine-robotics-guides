@@ -11,8 +11,7 @@
   const go = (action, title, instruction, changes = {}) => ({ action, title, instruction, changes });
 
   const btSteps = [
-    go("phone-menu", "Open the Sinyas menu", "Tap the menu button on the simulated phone."),
-    go("bluetooth", "Open Bluetooth", "Tap Bluetooth in the Sinyas menu."),
+    go("bluetooth", "Open Bluetooth", "On Home, tap Open Bluetooth."),
     go("android", "Open Android settings", "Pairing starts in Android. Tap Open Android settings."),
     go("pair", "Pair the example robot", "Select MiniHunterV2.8_0082. On a real phone, use your robot’s serial number and its configured PIN if asked."),
     go("return", "Return to Sinyas", "Once Android shows Paired, return to the Sinyas Bluetooth screen."),
@@ -20,9 +19,9 @@
     go("mode", "Switch to REMOTE", "This practice starts in AUTO. Use MODE to reach REMOTE.", { oled: "rc-v28-remote" }),
     go("sw1", "Select BT MODE", "Tap SW1 to select Bluetooth on the OLED.", { oled: "bt-menu" }),
     go("sw2", "Open Bluetooth Drive", "Tap SW2. Leave Waiting for Sinyas open on the robot.", { oled: "bt-wait" }),
-    go("connect", "Connect from Sinyas", "Tap Connect beside the paired module. Check for Receiving and Mini Hunter profile on the phone and Sinyas connected on the OLED.", { oled: "bt-v28-connected" }),
-    go("phone-menu", "Open the Sinyas menu again", "With Mini Hunter confirmed, open the menu on the simulated phone."),
-    go("drive", "Open Drive", "Choose Drive, then keep the two sticks centered."),
+    go("connect", "Connect from Sinyas", "Tap Connect beside the paired module. Look for Mini Hunter above Connected and check the OLED.", { oled: "bt-v28-connected" }),
+    go("home", "Return to Home", "Check that Mini Hunter appears above Connected. Tap the back arrow to return to Home."),
+    go("drive", "Open Drive", "Tap Open Drive. The phone switches to landscape. Keep both sticks centered."),
     go("speed", "Select speed 1", "Tap the lowest speed preset before testing movement."),
     go("start", "Start the drive test", "Tap Start with both sticks centered."),
     go("free-drive", "Drive the robot", "Try forward and backward with the left stick, or steer left and right with the right stick. Hold Stop for 2 seconds when you finish.", { oled: "rc-v28-remote" }),
